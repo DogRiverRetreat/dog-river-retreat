@@ -87,25 +87,27 @@ export const atlantaAreas = [
 export const eastAtlantaDetail =
   "Ponce City, Grant Park, Poncey-Highland, Kirkwood and East Lake";
 
-/** The current site's client forms, still hosted on the GoDaddy site. */
-const forms =
-  "https://img1.wsimg.com/blobby/go/75f0d782-1793-4096-92b7-0ff1f8c72441/downloads";
+/**
+ * Client forms, served from public/forms. Copied from the old GoDaddy site so
+ * they keep working if that site's plan is cancelled.
+ */
+const forms = "/forms";
 
 export const clientForms = [
   {
     title: "New dog welcome questionnaire",
     note: "One per dog. Tells us about temperament, health and habits.",
-    href: `${forms}/5d539874-ec5e-43c4-9466-dfd86d5ead04/New%20Client%20Questionnaire.pdf`,
+    href: `${forms}/new-client-questionnaire.pdf`,
   },
   {
     title: "Care and play waiver",
     note: "Our policies and release, signed once.",
-    href: `${forms}/6796114c-aa3c-450b-b494-9885b5f53c87/Waiver%20Form%20.pdf`,
+    href: `${forms}/waiver-form.pdf`,
   },
   {
     title: "Pick-up and drop-off guide",
     note: "For Atlanta transport customers.",
-    href: `${forms}/6e6b2a51-d823-4e9f-a04e-f7870dff7ff7/Pick%20up%20%26%20Drop%20Off%20Policies%20%26%20Procedures%20Form.pdf`,
+    href: `${forms}/pickup-dropoff-policies.pdf`,
   },
 ] as const;
 
