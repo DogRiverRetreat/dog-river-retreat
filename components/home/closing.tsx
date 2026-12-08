@@ -1,6 +1,6 @@
 import { FaqList } from "@/components/faq";
 import { ArrowButton, ArrowLink, IconBadge, Pill, type IconName } from "@/components/ui";
-import { googleRating, homeReviews } from "@/lib/reviews";
+import { googleRating, homeReviews, reviewBadge } from "@/lib/reviews";
 import { homeFaqs, requestHref } from "@/lib/site";
 
 const steps: {
@@ -116,7 +116,7 @@ export function Reviews() {
               <span
                 className={`mt-7 inline-block rounded-full border px-3.5 py-1 text-[0.85rem] font-medium ${style.chip}`}
               >
-                5-star {review.source} review
+                {reviewBadge(review)}
               </span>
               <blockquote className="display mt-6 text-[1.35rem] leading-[1.1]">
                 {review.text}

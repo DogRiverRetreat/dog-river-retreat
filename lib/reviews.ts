@@ -1,8 +1,9 @@
 /**
- * Real customer reviews, quoted word for word from the public Google Business
- * Profile for Dog River Retreat (copied 2026-12-08). "…" marks where a longer
- * review was shortened; no words were changed. Reviewers are shown by first
- * name and last initial only.
+ * Real customer reviews, quoted word for word from Dog River Retreat's public
+ * Google Business Profile and Facebook page (copied 2026-12-08). The owner
+ * confirmed these clients agreed to be quoted. "…" marks where a longer
+ * review was shortened; no words were changed, typos included. Reviewers are
+ * shown by first name and last initial only.
  *
  * None of these reviewers said which town they live in, so town pages show a
  * review without claiming it came from that town.
@@ -13,8 +14,13 @@ export type Review = {
   who: string;
   /** Short caption under the name, e.g. the dog and the service used. */
   detail: string;
-  source: "Google";
+  source: "Google" | "Facebook";
 };
+
+/** Badge text: Google reviews have stars, Facebook only has recommendations. */
+export function reviewBadge(review: Review): string {
+  return review.source === "Google" ? "5-star Google review" : "Recommended on Facebook";
+}
 
 export const googleRating = {
   stars: 4.8,
@@ -65,9 +71,9 @@ export const cityReviews: Record<string, Review> = {
     source: "Google",
   },
   "dog-boarding-lithia-springs": {
-    text: "We have two very sweet, but highly energetic boxers that stayed in \"time out\" at the indoor facility down the road. Dog River Retreat allows them to roam like dogs should…",
-    who: "Weston C.",
-    detail: "with two boxers",
+    text: "My dog was very nervous at first, but Cruise and the other staff gave him so much special attention to make him feel at ease. Now he loves it!",
+    who: "Rachel P.",
+    detail: "with a once-nervous pup",
     source: "Google",
   },
   "dog-boarding-temple": {
@@ -77,9 +83,9 @@ export const cityReviews: Record<string, Review> = {
     source: "Google",
   },
   "dog-boarding-bremen": {
-    text: "My dog had a BLAST! He stayed overnight for 2 nights. When he came back he was just so excited running around the house just wagging his tail and wanted to keep playing!",
-    who: "Nisi",
-    detail: "Overnight boarding",
-    source: "Google",
+    text: "We had to travel last minute, Cruise and Eric were more than accomodating making sure our pups were well taken care of. After 5 days of staying at DRR our dogs came home worn out and happy as can be.",
+    who: "Ross H.",
+    detail: "Boarding for two dogs",
+    source: "Facebook",
   },
 };

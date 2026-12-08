@@ -5,7 +5,7 @@ import { PageHero, PriceRows, Section, pageMeta } from "@/components/page-blocks
 import { RequestForm } from "@/components/request-form";
 import { ArrowButton, ArrowLink, Icon, Pill } from "@/components/ui";
 import { cities, cityBySlug, cityTitle } from "@/lib/cities";
-import { cityReviews, googleRating } from "@/lib/reviews";
+import { cityReviews, googleRating, reviewBadge } from "@/lib/reviews";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/schema";
 import { prices, site } from "@/lib/site";
 
@@ -145,7 +145,7 @@ export function CityPage({ slug }: { slug: string }) {
               “
             </span>
             <span className="mt-6 inline-block rounded-full border border-ink/30 px-3.5 py-1 text-[0.85rem] font-medium">
-              5-star {review.source} review
+              {reviewBadge(review)}
             </span>
             <blockquote className="display mt-5 text-[1.35rem] leading-[1.1]">{review.text}</blockquote>
             <figcaption className="mt-7">
