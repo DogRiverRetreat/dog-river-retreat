@@ -1,6 +1,5 @@
 import { CtaBand } from "@/components/cta-band";
 import { HomeFaq, Reviews, Steps } from "@/components/home/closing";
-import { ServiceFinder } from "@/components/home/finder";
 import { Hero, Intro, Marquee } from "@/components/home/hero";
 import { Rates, Services } from "@/components/home/services";
 import { Approach, GalleryTeaser, Retreat } from "@/components/home/story";
@@ -14,7 +13,6 @@ export default function Home() {
       <Marquee />
       <Intro />
       <Services />
-      <ServiceFinder />
       <Rates />
       <Approach />
       <Retreat />

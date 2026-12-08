@@ -26,9 +26,6 @@ export default function PricingPage() {
         }}
       >
         <ArrowButton href="/contact-us#request">Request a Stay</ArrowButton>
-        <ArrowButton href="/#finder" tone="outline">
-          Try the finder
-        </ArrowButton>
       </PageHero>
 
       <Section pill="Boarding" title="Overnight boarding">

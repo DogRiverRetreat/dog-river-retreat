@@ -65,9 +65,6 @@ export function Steps() {
 
       <div className="mt-12 flex flex-wrap justify-center gap-3 lg:mt-16">
         <ArrowButton href={requestHref}>Request a Stay</ArrowButton>
-        <ArrowButton href="/#finder" tone="outline">
-          Try the finder
-        </ArrowButton>
       </div>
     </section>
   );
