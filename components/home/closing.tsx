@@ -1,5 +1,6 @@
 import { FaqList } from "@/components/faq";
 import { ArrowButton, ArrowLink, IconBadge, Pill, type IconName } from "@/components/ui";
+import { googleRating, homeReviews } from "@/lib/reviews";
 import { homeFaqs, requestHref } from "@/lib/site";
 
 const steps: {
@@ -72,36 +73,15 @@ export function Steps() {
   );
 }
 
-/**
- * Review cards are placeholders. PLAN.md calls for real reviews, and the
- * owner has not yet supplied any or given permission to quote customers
- * (open question 6). Nothing here is presented as a real quote.
- */
-const reviewSlots = [
+/** Card styles for the three homepage reviews, in order. Reviews live in lib/reviews.ts. */
+const reviewStyles = [
+  { card: "bg-teal text-paper md:-rotate-2", quote: "text-aqua", chip: "border-paper/40" },
   {
-    text: "A review from a Douglasville boarding family goes here.",
-    who: "Customer name",
-    dog: "with their dog, from Douglasville",
-    card: "bg-teal text-paper md:-rotate-2",
-    quote: "text-aqua",
-    chip: "border-paper/40",
-  },
-  {
-    text: "A review from a Villa Rica daycare regular goes here.",
-    who: "Customer name",
-    dog: "with their dog, from Villa Rica",
     card: "bg-paper border-2 border-ink md:rotate-1 md:translate-y-2",
     quote: "text-rust",
     chip: "border-ink/30",
   },
-  {
-    text: "A review from an Atlanta pickup customer goes here.",
-    who: "Customer name",
-    dog: "with their dog, from Atlanta",
-    card: "bg-aqua md:-rotate-1",
-    quote: "text-teal",
-    chip: "border-ink/30",
-  },
+  { card: "bg-aqua md:-rotate-1", quote: "text-teal", chip: "border-ink/30" },
 ];
 
 export function Reviews() {
@@ -112,33 +92,42 @@ export function Reviews() {
         <h2 className="display max-w-2xl text-[clamp(2.4rem,4.6vw,4rem)]">
           Happy dogs. Happy humans.
         </h2>
-        <p className="max-w-xs text-[0.95rem] font-medium text-ink/70">
-          Placeholders for now. Real customer reviews are added here once the owner has approved
-          them.
-        </p>
+        <div className="max-w-xs">
+          <p className="text-[0.95rem] font-medium text-ink/70">
+            Rated {googleRating.stars} out of 5 from {googleRating.count} reviews on Google.
+          </p>
+          <ArrowLink href={googleRating.url} className="mt-3">
+            Read them all on Google
+          </ArrowLink>
+        </div>
       </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
-        {reviewSlots.map((slot) => (
-          <figure key={slot.text} className={`rounded-[1.75rem] p-8 lg:p-10 ${slot.card}`}>
-            <span
-              aria-hidden="true"
-              className={`display block h-12 text-[6.5rem] leading-[0.9] ${slot.quote}`}
-            >
-              “
-            </span>
-            <span
-              className={`mt-7 inline-block rounded-full border px-3.5 py-1 text-[0.85rem] font-medium ${slot.chip}`}
-            >
-              Placeholder: awaiting a real review
-            </span>
-            <blockquote className="display mt-6 text-[1.6rem] leading-[1.05]">{slot.text}</blockquote>
-            <figcaption className="mt-8">
-              <span className="block font-semibold">{slot.who}</span>
-              <span className="block opacity-80">{slot.dog}</span>
-            </figcaption>
-          </figure>
-        ))}
+        {homeReviews.map((review, index) => {
+          const style = reviewStyles[index % reviewStyles.length];
+          return (
+            <figure key={review.who} className={`rounded-[1.75rem] p-8 lg:p-10 ${style.card}`}>
+              <span
+                aria-hidden="true"
+                className={`display block h-12 text-[6.5rem] leading-[0.9] ${style.quote}`}
+              >
+                “
+              </span>
+              <span
+                className={`mt-7 inline-block rounded-full border px-3.5 py-1 text-[0.85rem] font-medium ${style.chip}`}
+              >
+                5-star {review.source} review
+              </span>
+              <blockquote className="display mt-6 text-[1.35rem] leading-[1.1]">
+                {review.text}
+              </blockquote>
+              <figcaption className="mt-8">
+                <span className="block font-semibold">{review.who}</span>
+                <span className="block opacity-80">{review.detail}</span>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </section>
   );

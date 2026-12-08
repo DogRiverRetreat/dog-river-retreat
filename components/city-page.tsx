@@ -5,6 +5,7 @@ import { PageHero, PriceRows, Section, pageMeta } from "@/components/page-blocks
 import { RequestForm } from "@/components/request-form";
 import { ArrowButton, ArrowLink, Icon, Pill } from "@/components/ui";
 import { cities, cityBySlug, cityTitle } from "@/lib/cities";
+import { cityReviews, googleRating } from "@/lib/reviews";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/schema";
 import { prices, site } from "@/lib/site";
 
@@ -29,6 +30,7 @@ const chip =
  */
 export function CityPage({ slug }: { slug: string }) {
   const city = cityBySlug(slug);
+  const review = cityReviews[city.slug];
   const path = `/${city.slug}`;
   const heading = cityTitle(city, true);
   const others = cities.filter((item) => item.slug !== city.slug);
@@ -143,15 +145,16 @@ export function CityPage({ slug }: { slug: string }) {
               “
             </span>
             <span className="mt-6 inline-block rounded-full border border-ink/30 px-3.5 py-1 text-[0.85rem] font-medium">
-              Placeholder: awaiting a real review
+              5-star {review.source} review
             </span>
-            <blockquote className="display mt-5 text-[1.5rem] leading-[1.05]">
-              A review from a {city.name} customer goes here.
-            </blockquote>
+            <blockquote className="display mt-5 text-[1.35rem] leading-[1.1]">{review.text}</blockquote>
             <figcaption className="mt-7">
-              <span className="block font-semibold">Customer name</span>
-              <span className="block opacity-80">with their dog, from {city.name}</span>
+              <span className="block font-semibold">{review.who}</span>
+              <span className="block opacity-80">{review.detail}</span>
             </figcaption>
+            <ArrowLink href={googleRating.url} className="mt-6">
+              {googleRating.count} reviews on Google
+            </ArrowLink>
           </figure>
         </div>
       </Section>
