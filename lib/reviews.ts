@@ -53,15 +53,15 @@ export const homeReviews: Review[] = [
 /** One review per town page, chosen for customers who drop off at the retreat themselves. */
 export const cityReviews: Record<string, Review> = {
   "dog-boarding-villa-rica": {
-    text: "Knowing that they are having fun playing with other dogs on a farm and not cooped up in a kennel means the world to me.",
-    who: "Charles M.",
-    detail: "Boarding for two dogs",
+    text: "The owners and staff truly treat Bengee, our dog like he's part of their own family, and that means the world to us.",
+    who: "Ann M.",
+    detail: "with Bengee",
     source: "Google",
   },
   "dog-boarding-carrollton": {
-    text: "I have a senior dog who needs a lot of hands on care and attention, and they treated him so incredibly well. I received so many pictures and updates that helped me fully relax while I was out of town…",
-    who: "Nadia L.",
-    detail: "Boarding for a senior dog",
+    text: "Our dog loves Dog River Retreat as do we! We love knowing he has a safe and fun place to play outside. Cruise and his team are the best.",
+    who: "Leslie M.",
+    detail: "with their dog",
     source: "Google",
   },
   "dog-boarding-winston": {
