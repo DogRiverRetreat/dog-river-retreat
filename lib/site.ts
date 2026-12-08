@@ -24,20 +24,16 @@ export const site = {
   founded: 2019,
 
   address: {
-    /**
-     * PLAN.md open question 1: the owner has not confirmed that the street
-     * address can be shown. Until he does, only the city is published.
-     * Fill in `street` and set `showStreet` to true once confirmed.
-     */
-    street: "",
-    showStreet: false,
+    /** Confirmed by the owner in December 2026 for publishing (PLAN.md open question 1). */
+    street: "1171 Mann Rd",
+    showStreet: true,
     city: "Douglasville",
     region: "GA",
     postalCode: "30134",
     country: "US",
   },
 
-  /** Homepage of the current site says 7:30am to 7:30pm. Its daycare page says 8am to 7pm. Confirm with the owner. */
+  /** Confirmed by the owner in December 2026. */
   hours: "7:30am to 7:30pm, by appointment only",
 
   social: {
