@@ -187,7 +187,7 @@ export function NeighborhoodPage({ slug }: { slug: string }) {
               {[
                 "New dogs are evaluated before joining group play.",
                 "Updated vaccine records are required.",
-                "Choose “Boarding with Atlanta pickup” and add your neighborhood.",
+                "Add your neighborhood and any gate or building notes.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-aqua text-ink">
