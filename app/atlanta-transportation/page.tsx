@@ -8,7 +8,8 @@ import {
   Section,
   pageMeta,
 } from "@/components/page-blocks";
-import { ArrowButton } from "@/components/ui";
+import { ArrowButton, ArrowLink } from "@/components/ui";
+import { neighborhoods } from "@/lib/neighborhoods";
 import { photos } from "@/lib/images";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/schema";
 import { atlantaAreas, eastAtlantaDetail, type Faq } from "@/lib/site";
@@ -74,6 +75,13 @@ export default function AtlantaPage() {
           East Atlanta includes {eastAtlantaDetail}. We may also be able to accommodate nearby
           neighborhoods, depending on location and scheduling.
         </p>
+        <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-4">
+          {neighborhoods.map((area) => (
+            <li key={area.slug}>
+              <ArrowLink href={`/${area.slug}`}>{area.short} pickup</ArrowLink>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="ink" pill="How transportation works" pillTone="aqua" title="Four steps, door to door.">

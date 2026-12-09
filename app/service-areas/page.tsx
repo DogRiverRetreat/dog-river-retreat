@@ -3,6 +3,7 @@ import { CtaBand } from "@/components/cta-band";
 import { Chips, FeatureCards, PageHero, Section, pageMeta } from "@/components/page-blocks";
 import { ArrowButton, ArrowLink, Icon } from "@/components/ui";
 import { cities } from "@/lib/cities";
+import { neighborhoods } from "@/lib/neighborhoods";
 import { photos } from "@/lib/images";
 import { atlantaAreas } from "@/lib/site";
 
@@ -84,6 +85,18 @@ export default function ServiceAreasPage() {
         intro="Scheduled boarding pickup and drop-off run in these neighborhoods. Limited daycare transportation may also be available along our Atlanta routes."
       >
         <Chips items={atlantaAreas} tone="aqua" />
+        <ul className="mt-9 flex flex-wrap gap-3">
+          {neighborhoods.map((area) => (
+            <li key={area.slug}>
+              <Link
+                href={`/${area.slug}`}
+                className="block rounded-full border-2 border-cream px-5 py-2.5 font-semibold transition-colors hover:bg-cream hover:text-ink"
+              >
+                {area.short} pickup
+              </Link>
+            </li>
+          ))}
+        </ul>
         <ArrowButton href="/atlanta-transportation" tone="cream" className="mt-9">
           How Atlanta pickup works
         </ArrowButton>

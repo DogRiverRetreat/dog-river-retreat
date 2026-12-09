@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cities } from "@/lib/cities";
+import { neighborhoods } from "@/lib/neighborhoods";
 import { site } from "@/lib/site";
 
 const paths = [
@@ -8,6 +9,7 @@ const paths = [
   ...cities.map((city) => `/${city.slug}`),
   "/dog-daycare-douglasville",
   "/atlanta-transportation",
+  ...neighborhoods.map((area) => `/${area.slug}`),
   "/pricing",
   "/where-they-sleep",
   "/about-us",

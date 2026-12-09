@@ -22,14 +22,20 @@ const field =
  * a confirmation. If that fails, it falls back to opening the visitor's email
  * app with the request written out.
  */
-export function RequestForm({ town }: { town?: string }) {
+export function RequestForm({
+  town,
+  initialService,
+}: {
+  town?: string;
+  initialService?: ServiceId;
+}) {
   const params = useSearchParams();
   const requested = params.get("service");
   // Town pages are for local drop-off, so they leave the Atlanta pickup option out.
   const options = town ? services.filter((item) => item.id !== "atlanta") : services;
   const initial: ServiceId = options.some((service) => service.id === requested)
     ? (requested as ServiceId)
-    : "boarding";
+    : (initialService ?? "boarding");
 
   const [service, setService] = useState<ServiceId>(initial);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
