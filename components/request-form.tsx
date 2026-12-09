@@ -17,9 +17,10 @@ const field =
   "mt-2 w-full rounded-2xl border-2 border-ink bg-paper px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none focus-visible:outline-[3px] focus-visible:outline-rust";
 
 /**
- * Stay request form. There is no backend yet (PLAN.md open question 7), so
- * submitting opens the visitor's own email app with the request written out,
- * addressed to the retreat. Nothing is sent or stored by the site.
+ * Stay request form. Submitting sends the request to /api/request, which adds
+ * it to the Dog River Bookings sheet, emails the retreat and sends the client
+ * a confirmation. If that fails, it falls back to opening the visitor's email
+ * app with the request written out.
  */
 export function RequestForm({ town }: { town?: string }) {
   const params = useSearchParams();
@@ -31,14 +32,46 @@ export function RequestForm({ town }: { town?: string }) {
     : "boarding";
 
   const [service, setService] = useState<ServiceId>(initial);
-  const [opened, setOpened] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? "").trim();
     const label = services.find((item) => item.id === service)?.label ?? "Stay";
 
+    setState("sending");
+    try {
+      const res = await fetch("/api/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: label,
+          dates: value("dates"),
+          name: value("name"),
+          phone: value("phone"),
+          email: value("email"),
+          dog: value("dog"),
+          breed: value("breed"),
+          count: value("count"),
+          neighborhood: service === "atlanta" ? value("neighborhood") : "",
+          town: town ?? "",
+          notes: value("notes"),
+          page: window.location.pathname,
+          website: value("website"),
+        }),
+      });
+      const result = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!res.ok || !result?.ok) throw new Error("not sent");
+      form.reset();
+      setState("sent");
+      return;
+    } catch {
+      setState("failed");
+    }
+
+    // Fallback: open the visitor's email app with the request written out.
     const subject = `${label} request: ${value("dog") || "my dog"}${
       value("dates") ? ` (${value("dates")})` : ""
     }`;
@@ -54,20 +87,37 @@ export function RequestForm({ town }: { town?: string }) {
       "",
       `My name: ${value("name")}`,
       `Phone: ${value("phone")}`,
+      `Email: ${value("email")}`,
       "",
       value("notes") ? `Notes: ${value("notes")}` : null,
-      "",
-      "(Please attach your dog's updated vaccine records to this email.)",
     ].filter((line) => line !== null);
 
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setOpened(true);
+  }
+
+  if (state === "sent") {
+    return (
+      <div className="card bg-cream p-6 text-ink md:p-9" role="status">
+        <p className="display text-[1.5rem]">Request sent. Thank you!</p>
+        <p className="mt-4 max-w-prose text-[1.05rem] text-ink/80">
+          We got it and will be in touch soon to confirm. A confirmation email is on its way to
+          you. If it&apos;s urgent, call {site.phone}.
+        </p>
+        <button
+          type="button"
+          onClick={() => setState("idle")}
+          className="mt-6 font-semibold text-teal underline underline-offset-4 hover:text-ink"
+        >
+          Send another request
+        </button>
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={onSubmit} className="card bg-cream p-6 text-ink md:p-9">
+    <form onSubmit={onSubmit} className="card relative bg-cream p-6 text-ink md:p-9">
       <fieldset>
         <legend className="display text-[1.5rem]">What do you need?</legend>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -100,6 +150,10 @@ export function RequestForm({ town }: { town?: string }) {
         <label className="block font-semibold">
           Phone
           <input name="phone" type="tel" required autoComplete="tel" className={field} />
+        </label>
+        <label className="block font-semibold md:col-span-2">
+          Email
+          <input name="email" type="email" required autoComplete="email" className={field} />
         </label>
         <label className="block font-semibold">
           Dog&apos;s name
@@ -138,20 +192,29 @@ export function RequestForm({ town }: { town?: string }) {
         </label>
       </div>
 
+      {/* Spam trap: hidden from people, bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Leave this empty
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="mt-8 flex flex-wrap items-center gap-5">
         <button
           type="submit"
-          className="group inline-flex h-14 items-center gap-4 rounded-full bg-teal pl-7 pr-2 font-semibold text-paper transition-colors hover:bg-ink"
+          disabled={state === "sending"}
+          className="group inline-flex h-14 items-center gap-4 rounded-full bg-teal pl-7 pr-2 font-semibold text-paper transition-colors hover:bg-ink disabled:opacity-60"
         >
-          Write my request
+          {state === "sending" ? "Sending…" : "Send my request"}
           <span className="grid size-10 place-items-center rounded-full bg-aqua text-ink transition-transform duration-200 group-hover:rotate-45">
             <Icon name="arrow" className="size-4" />
           </span>
         </button>
         <p className="max-w-sm text-[0.95rem] text-ink/75" role="status">
-          {opened
-            ? `Your email app should now be open with the request ready to send. If nothing opened, email ${site.email} or call ${site.phone}.`
-            : "This opens your email app with the request written out, ready to send to us."}
+          {state === "failed"
+            ? `Something went wrong sending it, so we opened your email app with the request written out. If nothing opened, email ${site.email} or call ${site.phone}.`
+            : "We'll get back to you soon to confirm."}
         </p>
       </div>
     </form>
