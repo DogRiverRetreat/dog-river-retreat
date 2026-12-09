@@ -35,7 +35,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="font-medium underline-offset-[6px] hover:underline"
+              className="whitespace-nowrap font-medium underline-offset-[6px] hover:underline"
             >
               {item.label}
             </Link>
@@ -45,11 +45,11 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-5">
           <Link
             href="/contact-us"
-            className="hidden font-medium underline-offset-[6px] hover:underline xl:block"
+            className="hidden whitespace-nowrap font-medium underline-offset-[6px] hover:underline 2xl:block"
           >
             Contact
           </Link>
-          <div className="hidden sm:block">
+          <div className="hidden whitespace-nowrap sm:block">
             <ArrowButton href={requestHref} size="sm">
               Request a Stay
             </ArrowButton>
