@@ -1,3 +1,4 @@
+import { googleRating } from "@/lib/reviews";
 import { atlantaAreas, localTowns, prices, site, type Faq } from "@/lib/site";
 
 /** Serialise JSON-LD safely for a <script> tag. */
@@ -33,7 +34,8 @@ export function localBusinessSchema() {
       "@type": "City",
       name: `${name}, GA`,
     })),
-    sameAs: [site.social.instagram, site.social.facebook],
+    hasMap: googleRating.url,
+    sameAs: [site.social.instagram, site.social.facebook, googleRating.url],
     paymentAccepted: "Venmo, PayPal, Cash, Check",
     makesOffer: [
       {
