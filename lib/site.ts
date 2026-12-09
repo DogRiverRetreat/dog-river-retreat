@@ -139,7 +139,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Can you pick my dog up in Atlanta?",
-    a: "Yes, for boarding stays. We run scheduled weekday pickup and drop-off in Buckhead, Sandy Springs, Brookhaven, Chastain Park, Vinings, Smyrna and East Atlanta. Pickups run between 7:00 and 8:30am and returns between 1:15 and 3:00pm. Times are estimates and depend on the route.",
+    a: "Yes, for boarding stays. We run scheduled weekday pickup and drop-off in Buckhead, Sandy Springs, Brookhaven, Chastain Park, Vinings, Smyrna and East Atlanta. Pickups run between 7:00 and 8:30am and returns between 12:30 and 2:30pm. Times are estimates and depend on the route.",
   },
   {
     q: "Where do the dogs sleep?",

@@ -27,7 +27,7 @@ export const metadata = pageMeta({
 const faqs: Faq[] = [
   {
     q: "When do pickups and drop-offs happen?",
-    a: "Pickups run between 7:00 and 8:30am. Returns run between 1:15 and 3:00pm. All times are estimates and can shift with traffic and the route.",
+    a: "Pickups run between 7:00 and 8:30am. Returns run between 12:30 and 2:30pm. All times are estimates and can shift with traffic and the route.",
   },
   {
     q: "Do you run transport at weekends?",

@@ -9,7 +9,7 @@ import { prices, type Faq } from "@/lib/site";
  * They are free-flow estimates without traffic; morning rush adds time.
  *
  * Schedule facts come from the owner (2026-12-09): pickups and returns run
- * Monday to Friday only, pickups 7:00 to 8:30am, returns 1:15 to 3:00pm, no
+ * Monday to Friday only, pickups 7:00 to 8:30am, returns 12:30 to 2:30pm, no
  * transport on weekends or holidays (owners can drive out themselves), and
  * home access is by gate code, building access, garage code, hidden key or
  * lockbox.
@@ -43,7 +43,7 @@ const transportLine =
 
 const scheduleFaq = (name: string): Faq => ({
   q: `Which days do you pick up in ${name}?`,
-  a: "Monday through Friday. Pickups run between 7:00 and 8:30am and returns between 1:15 and 3:00pm. Times are estimates and shift with traffic and the route.",
+  a: "Monday through Friday. Pickups run between 7:00 and 8:30am and returns between 12:30 and 2:30pm. Times are estimates and shift with traffic and the route.",
 });
 
 const weekendFaq: Faq = {
@@ -58,13 +58,13 @@ export const neighborhoods: Neighborhood[] = [
     short: "Buckhead",
     alsoCovers: "Chastain Park",
     description: `Dog boarding for Buckhead and Chastain Park with weekday door-to-door pickup. 18 fenced countryside acres in Douglasville, $${prices.boardingNight} per night, ${transportLine}. Veteran-owned.`,
-    lead: "Your dog trades city sidewalks for 18 acres of fenced fields, and you never have to drive out to Douglasville. We pick up from your home in Buckhead or around Chastain Park on weekday mornings and bring your dog back on the afternoon you choose.",
+    lead: "Your dog trades city life for 18 acres of fenced fields. Whether home is a house on a quiet Buckhead street, an estate near Chastain Park or a condo tower, we pick up at your door on weekday mornings and bring your dog back on the weekday you choose.",
     minutes: "about 45 minutes",
     miles: "about 35 miles",
     routeTitle: "I-75, then out I-20 West.",
     route:
       "From Buckhead Village the drive heads down Peachtree and I-75 through Midtown, then west on I-20 to Douglas County, about 35 miles in all. From Chastain Park we usually take I-285 around the west side instead. Your dog rides with us straight to the retreat.",
-    accessTitle: "Condos, concierges and gated streets.",
+    accessTitle: "Gated homes, garages and condo concierges.",
     access: [
       "If you live in a condo tower or apartment building, tell us how the building works, whether that is the concierge, a front desk, a fob or a call box, and we will follow it every time.",
       "Around Chastain Park and the gated streets nearby, a gate code plus a garage code, hidden key or lockbox is all we need. You do not have to be home. If you do not have a lockbox, we can supply one for $10.",
@@ -72,7 +72,7 @@ export const neighborhoods: Neighborhood[] = [
     whyTitle: "City dog, country stay.",
     why: [
       "Many in-town boarding options keep dogs mostly indoors. At the retreat, dogs spend their days outside in two large fenced grass fields, then sleep in indoor stalls that are heated in winter and cooled in summer.",
-      "It suits the dog who has energy to burn after a week of leash walks, and the family who wants a real break from city kennels without adding a drive to Douglasville to every trip.",
+      "It suits the dog who has energy to burn after a week of leash walks, and the family who wants a real break from city kennels, with weekday pickup and return at their own front door.",
     ],
     faqs: [
       scheduleFaq("Buckhead"),
@@ -98,7 +98,7 @@ export const neighborhoods: Neighborhood[] = [
     name: "Sandy Springs",
     short: "Sandy Springs",
     description: `Dog boarding for Sandy Springs with weekday door-to-door pickup. 18 fenced countryside acres in Douglasville, $${prices.boardingNight} per night, ${transportLine}. Veteran-owned.`,
-    lead: "Book a countryside stay for your dog without adding a drive across the metro. We collect from your Sandy Springs home on a weekday morning, take the I-285 loop to our 18-acre retreat, and bring your dog home on the afternoon you choose.",
+    lead: "Book a countryside stay for your dog with weekday pickup at your door. We collect from your Sandy Springs home on a weekday morning, take the I-285 loop to our 18-acre retreat, and bring your dog home on the weekday you choose.",
     minutes: "about 45 minutes",
     miles: "about 37 miles",
     routeTitle: "Around the Perimeter, then I-20 West.",
@@ -112,7 +112,7 @@ export const neighborhoods: Neighborhood[] = [
     whyTitle: "A real yard, at a real scale.",
     why: [
       "Plenty of Sandy Springs dogs have a backyard. Ours is 18 acres, with two large fenced grass fields for group play and indoor stalls, heated and cooled, for sleeping.",
-      "Pickup on a weekday morning means you can leave for the airport or a work trip without first driving the other way to Douglasville.",
+      "With weekday morning pickup, your dog is on the way to the country before you head to the airport or the office.",
     ],
     faqs: [
       scheduleFaq("Sandy Springs"),
@@ -138,7 +138,7 @@ export const neighborhoods: Neighborhood[] = [
     name: "Brookhaven",
     short: "Brookhaven",
     description: `Dog boarding for Brookhaven with weekday door-to-door pickup. 18 fenced countryside acres in Douglasville, $${prices.boardingNight} per night, ${transportLine}. Veteran-owned.`,
-    lead: "Brookhaven is one of the farthest stops on our route, which is exactly why we come to you. We pick up from your home on a weekday morning and bring your dog back on the afternoon you choose, so an 18-acre country stay never means a long drive west.",
+    lead: "Brookhaven is one of the farthest stops on our route, which is exactly why weekday pickup matters. We collect from your home on a weekday morning and bring your dog back on the weekday you choose.",
     minutes: "45 to 50 minutes",
     miles: "about 38 miles",
     routeTitle: "Across town on I-85, then I-20 West.",
@@ -152,7 +152,7 @@ export const neighborhoods: Neighborhood[] = [
     whyTitle: "Room to run, a long way from Peachtree.",
     why: [
       "Your dog spends the stay playing outside in two large fenced grass fields and sleeps in an indoor stall that is heated in winter and cooled in summer.",
-      "For Brookhaven families, weekday pickup is the difference between a countryside stay being practical and being a 100-mile round trip twice per visit.",
+      "For Brookhaven families, weekday pickup makes a countryside stay practical, with the long drive across town handled by us.",
     ],
     faqs: [
       scheduleFaq("Brookhaven"),
@@ -179,7 +179,7 @@ export const neighborhoods: Neighborhood[] = [
     short: "Vinings & Smyrna",
     alsoCovers: "Smyrna",
     description: `Dog boarding for Vinings and Smyrna with weekday door-to-door pickup. 18 fenced countryside acres in Douglasville, about 35 minutes away, $${prices.boardingNight} per night, ${transportLine}. Veteran-owned.`,
-    lead: "Vinings and Smyrna are the closest stops on our Atlanta route, about 35 minutes from the retreat. We pick up from your home on a weekday morning and bring your dog back on the afternoon you choose.",
+    lead: "Vinings and Smyrna are the closest stops on our Atlanta route, about 35 minutes from the retreat. We pick up from your home on a weekday morning and bring your dog back on the weekday you choose.",
     minutes: "about 35 minutes",
     miles: "about 30 miles",
     routeTitle: "Down I-285, then I-20 West.",

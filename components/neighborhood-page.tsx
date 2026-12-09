@@ -58,7 +58,7 @@ export function NeighborhoodPage({ slug }: { slug: string }) {
           <div className="space-y-5 text-[1.2rem] leading-relaxed">
             <p>
               We run the {area.short} route Monday through Friday. Pickups happen between 7:00 and
-              8:30am, and returns between 1:15 and 3:00pm. Times are estimates and shift with
+              8:30am, and returns between 12:30 and 2:30pm. Times are estimates and shift with
               traffic and the route.
             </p>
             <p>
@@ -78,7 +78,7 @@ export function NeighborhoodPage({ slug }: { slug: string }) {
                 rows={[
                   { label: "Pickup days", price: "Mon to Fri" },
                   { label: "Pickup window", price: "7:00 to 8:30am" },
-                  { label: "Return window", price: "1:15 to 3:00pm" },
+                  { label: "Return window", price: "12:30 to 2:30pm" },
                   { label: "Weekends and holidays", price: "No route" },
                 ]}
               />
