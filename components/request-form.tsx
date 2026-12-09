@@ -103,7 +103,7 @@ export function RequestForm({ town }: { town?: string }) {
         <p className="display text-[1.5rem]">Request sent. Thank you!</p>
         <p className="mt-4 max-w-prose text-[1.05rem] text-ink/80">
           We got it and will be in touch soon to confirm. A confirmation email is on its way to
-          you. If it&apos;s urgent, call {site.phone}.
+          you. If it&apos;s urgent, text {site.phone}.
         </p>
         <button
           type="button"
@@ -213,7 +213,7 @@ export function RequestForm({ town }: { town?: string }) {
         </button>
         <p className="max-w-sm text-[0.95rem] text-ink/75" role="status">
           {state === "failed"
-            ? `Something went wrong sending it, so we opened your email app with the request written out. If nothing opened, email ${site.email} or call ${site.phone}.`
+            ? `Something went wrong sending it, so we opened your email app with the request written out. If nothing opened, email ${site.email} or text ${site.phone}.`
             : "We'll get back to you soon to confirm."}
         </p>
       </div>

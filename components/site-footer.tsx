@@ -89,7 +89,7 @@ export function SiteFooter() {
                 <Address />
               </div>
               <a href={site.phoneHref} className="block hover:text-aqua">
-                {site.phone}
+                Text {site.phone}
               </a>
               <a href={`mailto:${site.email}`} className="block [overflow-wrap:anywhere] hover:text-aqua">
                 {site.email}

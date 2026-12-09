@@ -21,7 +21,7 @@ export function CtaBand({
             Request a Stay
           </ArrowButton>
           <ArrowButton href={site.phoneHref} tone="cream">
-            Call {site.phone}
+            Text {site.phone}
           </ArrowButton>
         </div>
       </div>

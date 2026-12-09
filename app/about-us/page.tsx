@@ -67,7 +67,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ArrowButton href={site.phoneHref} tone="aqua">
-                Call {site.phone}
+                Text {site.phone}
               </ArrowButton>
               <ArrowButton href={`mailto:${site.email}`} tone="cream">
                 Email us

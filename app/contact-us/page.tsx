@@ -7,7 +7,7 @@ import { clientForms, site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Contact Us: Dog Boarding in Douglasville, GA",
-  description: `Request dog boarding or daycare at Dog River Retreat in Douglasville, GA. Call ${site.phone} or email ${site.email}. Every visit is by appointment.`,
+  description: `Request dog boarding or daycare at Dog River Retreat in Douglasville, GA. Text ${site.phone} or email ${site.email}. Every visit is by appointment.`,
   path: "/contact-us",
 });
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
           Let&apos;s plan your dog&apos;s stay.
         </h1>
         <p className="mt-7 max-w-xl text-[1.3rem] leading-snug">
-          Call, email or send a request below. Every visit, drop-off and pickup is by appointment,
+          Text, email or send a request below. Every visit, drop-off and pickup is by appointment,
           so we will confirm a time with you.
         </p>
 
@@ -30,9 +30,11 @@ export default function ContactPage() {
             className="card group bg-teal p-7 text-paper transition-transform duration-200 hover:-translate-y-1"
           >
             <IconBadge name="phone" />
-            <p className="label mt-7 text-[0.78rem] text-aqua">Call</p>
+            <p className="label mt-7 text-[0.78rem] text-aqua">Text</p>
             <p className="display mt-2 text-[2rem]">{site.phone}</p>
-            <p className="mt-2 text-paper/85">{site.owner}, owner and operator</p>
+            <p className="mt-2 text-paper/85">
+              Texts only, please. {site.owner} replies fast and will call you if it&apos;s easier to talk.
+            </p>
           </a>
           <a
             href={`mailto:${site.email}`}

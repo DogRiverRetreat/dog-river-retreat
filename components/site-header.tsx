@@ -56,7 +56,7 @@ export function SiteHeader() {
           </div>
           <a
             href={site.phoneHref}
-            aria-label={`Call ${site.phone}`}
+            aria-label={`Text ${site.phone}`}
             className="grid size-11 place-items-center rounded-full bg-teal text-paper sm:hidden"
           >
             <Icon name="phone" />
@@ -97,7 +97,7 @@ export function SiteHeader() {
                 <ArrowButton href={requestHref}>Request a Stay</ArrowButton>
               </span>
               <ArrowButton href={site.phoneHref} tone="outline">
-                Call {site.phone}
+                Text {site.phone}
               </ArrowButton>
             </div>
           </nav>

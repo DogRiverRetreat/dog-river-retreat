@@ -185,9 +185,9 @@ export function CityPage({ slug }: { slug: string }) {
               ))}
             </ul>
             <p className="mt-8 text-[1.05rem]">
-              Prefer to talk?{" "}
+              Prefer to message?{" "}
               <a href={site.phoneHref} className="font-semibold underline underline-offset-4">
-                Call {site.phone}
+                Text {site.phone}
               </a>
             </p>
           </div>

@@ -233,7 +233,7 @@ export function ArrowButton({
       ? "h-12 gap-3 pl-5 pr-1.5 text-[0.95rem]"
       : "h-14 gap-4 pl-7 pr-2 text-base";
   const dot = size === "sm" ? "size-9" : "size-10";
-  const external = /^(https?:|tel:|mailto:)/.test(href);
+  const external = /^(https?:|tel:|sms:|mailto:)/.test(href);
   const classes = `group inline-flex shrink-0 items-center justify-between rounded-full font-semibold transition-colors duration-200 ${sizing} ${t.body} ${className}`;
   const inner = (
     <>

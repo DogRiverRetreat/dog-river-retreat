@@ -16,7 +16,8 @@ export const site = {
     "Veteran-owned dog boarding and daycare on 18 countryside acres in Douglasville, GA. Two large fenced play fields, cozy indoor stalls, and boarding pickup from select Atlanta neighborhoods.",
 
   phone: "404-242-0969",
-  phoneHref: "tel:+14042420969",
+  // Texts only: Cruise silences calls because of spam, and calls back when needed.
+  phoneHref: "sms:+14042420969",
   email: "Cruise@dogriverretreat.com",
 
   owner: "Cruise Gatzman",
