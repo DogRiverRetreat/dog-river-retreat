@@ -30,7 +30,7 @@ export function SiteHeader() {
       <div className="flex h-[4.75rem] items-center justify-between gap-6 px-5 lg:px-8">
         <Brand onNavigate={close} />
 
-        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex 2xl:gap-7">
           {nav.map((item) => (
             <Link
               key={item.href}

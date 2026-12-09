@@ -112,6 +112,7 @@ export const nav = [
   { label: "Boarding", href: "/dog-boarding-douglasville" },
   { label: "Daycare", href: "/dog-daycare-douglasville" },
   { label: "Atlanta Pickup", href: "/atlanta-transportation" },
+  { label: "Service Areas", href: "/service-areas" },
   { label: "Pricing", href: "/pricing" },
   { label: "Where They Sleep", href: "/where-they-sleep" },
   { label: "Gallery", href: "/photo-gallery" },
