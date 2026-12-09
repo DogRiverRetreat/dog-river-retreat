@@ -58,12 +58,12 @@ export const neighborhoods: Neighborhood[] = [
     short: "Buckhead",
     alsoCovers: "Chastain Park",
     description: `Dog boarding for Buckhead and Chastain Park with weekday door-to-door pickup. 18 fenced countryside acres in Douglasville, $${prices.boardingNight} per night, ${transportLine}. Veteran-owned.`,
-    lead: "Your dog trades the high-rise for 18 acres of fenced fields, and you never have to drive out to Douglasville. We pick up from your home in Buckhead or around Chastain Park on weekday mornings and bring your dog back on the afternoon you choose.",
+    lead: "Your dog trades city sidewalks for 18 acres of fenced fields, and you never have to drive out to Douglasville. We pick up from your home in Buckhead or around Chastain Park on weekday mornings and bring your dog back on the afternoon you choose.",
     minutes: "about 45 minutes",
     miles: "about 35 miles",
     routeTitle: "I-75, then out I-20 West.",
     route:
-      "From Buckhead Village the drive heads down Peachtree and I-75 through Midtown, then west on I-20 to Douglas County, about 35 miles in all. From Chastain Park we usually take I-285 around the west side instead. Your dog rides with us straight to the retreat with no stops at a kennel on the way.",
+      "From Buckhead Village the drive heads down Peachtree and I-75 through Midtown, then west on I-20 to Douglas County, about 35 miles in all. From Chastain Park we usually take I-285 around the west side instead. Your dog rides with us straight to the retreat.",
     accessTitle: "Condos, concierges and gated streets.",
     access: [
       "If you live in a condo tower or apartment building, tell us how the building works, whether that is the concierge, a front desk, a fob or a call box, and we will follow it every time.",
