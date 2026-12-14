@@ -63,7 +63,7 @@ export default function PricingPage() {
               },
               {
                 label: "Each additional sibling, per day",
-                price: `$${prices.sibling}`,
+                price: `$${prices.daycareSibling}`,
               },
               {
                 label: `${prices.daycarePackDays}-day daycare package`,

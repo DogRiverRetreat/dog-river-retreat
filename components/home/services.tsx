@@ -109,7 +109,7 @@ const rates: {
     tag: "Daycare",
     title: "Daycare Day",
     price: `$${prices.daycareDay} per day`,
-    text: `A full day of supervised outdoor play and exercise. Additional siblings are $${prices.sibling} each.`,
+    text: `A full day of supervised outdoor play and exercise. Additional siblings are $${prices.daycareSibling} each.`,
     meta: "7:30am to 7:30pm",
     href: "/dog-daycare-douglasville",
     photo: photos.spottedDog,

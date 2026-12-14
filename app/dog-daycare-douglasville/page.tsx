@@ -26,7 +26,7 @@ export const metadata = pageMeta({
 const faqs: Faq[] = [
   {
     q: "How much is dog daycare?",
-    a: `Daycare is $${prices.daycareDay} per day, by appointment. Additional siblings are $${prices.sibling} each. A ${prices.daycarePackDays}-day package is $${prices.daycarePack}. Veterans and first responders receive ${prices.discountPercent}% off.`,
+    a: `Daycare is $${prices.daycareDay} per day, by appointment. Additional siblings are $${prices.daycareSibling} each. A ${prices.daycarePackDays}-day package is $${prices.daycarePack}. Veterans and first responders receive ${prices.discountPercent}% off.`,
   },
   {
     q: "What are the daycare hours?",
@@ -112,7 +112,7 @@ export default function DaycarePage() {
               <PriceRows
                 rows={[
                   { label: "Per day", price: `$${prices.daycareDay}`, note: "Appointment only." },
-                  { label: "Each additional sibling", price: `$${prices.sibling}` },
+                  { label: "Each additional sibling", price: `$${prices.daycareSibling}` },
                   {
                     label: `${prices.daycarePackDays}-day package`,
                     price: `$${prices.daycarePack}`,

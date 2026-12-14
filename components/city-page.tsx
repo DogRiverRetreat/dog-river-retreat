@@ -99,7 +99,8 @@ export function CityPage({ slug }: { slug: string }) {
                     label: `${prices.daycarePackDays}-day daycare pack`,
                     price: `$${prices.daycarePack}`,
                   },
-                  { label: "Each additional sibling", price: `$${prices.sibling}` },
+                  { label: "Additional sibling, boarding", price: `$${prices.sibling}` },
+                  { label: "Additional sibling, daycare", price: `$${prices.daycareSibling}` },
                 ]}
               />
             </div>

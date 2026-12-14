@@ -53,6 +53,7 @@ export const prices = {
   boardingNight: 60,
   daycareDay: 35,
   sibling: 30,
+  daycareSibling: 25,
   daycarePack: 300,
   daycarePackDays: 10,
   walk: 15,

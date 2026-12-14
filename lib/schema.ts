@@ -43,14 +43,14 @@ export function localBusinessSchema() {
         name: "Overnight dog boarding",
         price: prices.boardingNight,
         priceCurrency: "USD",
-        description: "Per night, per dog. Additional siblings $30 each.",
+        description: `Per night, per dog. Additional siblings $${prices.sibling} each.`,
       },
       {
         "@type": "Offer",
         name: "Dog daycare",
         price: prices.daycareDay,
         priceCurrency: "USD",
-        description: "Per day, by appointment. Additional siblings $30 each.",
+        description: `Per day, by appointment. Additional siblings $${prices.daycareSibling} each.`,
       },
       {
         "@type": "Offer",
