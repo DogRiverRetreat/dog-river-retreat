@@ -58,6 +58,7 @@ export const prices = {
   walk: 15,
   walkMinutes: 20,
   returnDayFee: 30,
+  exitBath: 30,
   /** Round-trip Atlanta pickup fee per stay. 0 means included in the nightly rate. */
   atlantaTransport: 0,
   discountPercent: 10,

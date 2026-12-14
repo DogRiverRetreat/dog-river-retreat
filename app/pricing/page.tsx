@@ -45,7 +45,7 @@ export default function PricingPage() {
               {
                 label: "Return day",
                 price: `$${prices.returnDayFee}`,
-                note: "Pickup is in the afternoon, so your dog spends the return day in daycare.",
+                note: "Return is in the afternoon, so your dog spends the return day in daycare.",
               },
             ]}
           />
@@ -83,6 +83,11 @@ export default function PricingPage() {
                 label: `Private leash walk, ${prices.walkMinutes} minutes`,
                 price: `$${prices.walk}`,
                 note: "A one-on-one walk on leash around the property.",
+              },
+              {
+                label: "Exit bath",
+                price: `$${prices.exitBath}`,
+                note: "A bath before your dog heads home.",
               },
             ]}
           />

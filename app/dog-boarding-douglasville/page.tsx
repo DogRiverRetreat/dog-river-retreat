@@ -85,7 +85,7 @@ export default function BoardingPage() {
                   {
                     label: "Return day",
                     price: `$${prices.returnDayFee}`,
-                    note: "Pickup is in the afternoon, so the last day is a daycare day.",
+                    note: "Return is in the afternoon, so the last day is a daycare day.",
                   },
                 ]}
               />
