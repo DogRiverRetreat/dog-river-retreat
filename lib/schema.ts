@@ -19,6 +19,7 @@ export function localBusinessSchema() {
     telephone: "+1-404-242-0969",
     email: site.email,
     image: `${site.url}/images/pack-looking-up.jpg`,
+    logo: `${site.url}/images/logo.png`,
     priceRange: `$${prices.walk}-$${prices.boardingNight}`,
     foundingDate: String(site.founded),
     founder: { "@type": "Person", name: site.owner },

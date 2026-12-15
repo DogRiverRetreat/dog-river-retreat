@@ -1,9 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Paw } from "@/components/ui";
 
 /**
- * Header lockup: a round paw mark with the name set in the display face.
- * This stands in for the existing logo, which the new design does not use.
+ * Header lockup: the dog-and-river mark from the logo in a round badge,
+ * with the name set in the display face.
  */
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -13,8 +13,8 @@ export function Brand({ onNavigate }: { onNavigate?: () => void }) {
       aria-label="Dog River Retreat, home"
       className="group flex items-center gap-3"
     >
-      <span className="grid size-11 place-items-center rounded-full bg-teal text-aqua transition-transform duration-200 group-hover:-rotate-12">
-        <Paw className="size-6" />
+      <span className="grid size-12 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-ink/10 transition-transform duration-200 group-hover:-rotate-12">
+        <Image src="/images/logo-mark.png" alt="" width={48} height={48} priority className="size-12" />
       </span>
       <span className="font-display text-[1.35rem] font-extrabold uppercase leading-none tracking-[-0.01em] text-ink">
         <span className="relative top-[0.08em]">Dog River</span>
