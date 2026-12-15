@@ -8,7 +8,7 @@
 
 /** Breeds the owner does not accept, as listed by the owner (December 2026). */
 export const restrictedBreeds =
-  "pit bull types (including American Pit Bull Terriers and American Staffordshire Terriers), Rottweilers, German Shepherds, Doberman Pinschers, Cane Corsos, Chow Chows, Akitas, Alaskan Malamutes and Perro de Presa Canarios";
+  "pit bull types (including American Pit Bull Terriers and American Staffordshire Terriers), Rottweilers, Doberman Pinschers, Cane Corsos, Chow Chows, Akitas, Alaskan Malamutes and Perro de Presa Canarios";
 
 const aggressionPolicy = `We do not accept aggressive dogs or restricted breeds: ${restrictedBreeds}.`;
 
