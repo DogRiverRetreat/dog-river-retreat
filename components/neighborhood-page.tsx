@@ -185,6 +185,7 @@ export function NeighborhoodPage({ slug }: { slug: string }) {
             </p>
             <ul className="mt-8 space-y-4 text-[1.05rem]">
               {[
+                site.aggressionPolicy,
                 "New dogs are evaluated before joining group play.",
                 "Updated vaccine records are required.",
                 "Add your neighborhood and any gate or building notes.",

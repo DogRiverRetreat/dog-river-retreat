@@ -69,6 +69,7 @@ export default function ContactPage() {
             </p>
             <ul className="mt-8 space-y-4 text-[1.05rem]">
               {[
+                site.aggressionPolicy,
                 "New dogs are evaluated before joining group play.",
                 "Updated vaccine records are required.",
                 "Atlanta pickups run on weekdays only.",

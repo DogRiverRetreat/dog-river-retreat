@@ -13,7 +13,7 @@ import { Frame } from "@/components/photo";
 import { ArrowButton, ArrowLink } from "@/components/ui";
 import { photos } from "@/lib/images";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/schema";
-import { atlantaAreas, prices, requestHref, type Faq } from "@/lib/site";
+import { atlantaAreas, prices, requestHref, site, type Faq } from "@/lib/site";
 
 const path = "/dog-boarding-douglasville";
 const description = `Overnight dog boarding on 18 acres in Douglasville, GA. $${prices.boardingNight} per night with supervised outdoor play, large fenced fields and heated and cooled indoor stalls. Veteran-owned since 2019.`;
@@ -151,6 +151,7 @@ export default function BoardingPage() {
             All new guests must meet our vaccination, health and temperament requirements, and
             every new dog is evaluated before joining the group.
           </p>
+          <p className="font-bold text-aqua">{site.aggressionPolicy}</p>
           <p>All facility visits and drop-offs are by appointment only.</p>
           <div className="mt-8">
             <ArrowButton href={requestHref} tone="aqua">

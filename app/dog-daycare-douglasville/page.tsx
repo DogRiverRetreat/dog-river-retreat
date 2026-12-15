@@ -12,7 +12,7 @@ import {
 import { ArrowButton, ArrowLink } from "@/components/ui";
 import { photos } from "@/lib/images";
 import { faqSchema, jsonLd, serviceSchema } from "@/lib/schema";
-import { prices, type Faq } from "@/lib/site";
+import { prices, site, type Faq } from "@/lib/site";
 
 const path = "/dog-daycare-douglasville";
 const description = `Outdoor dog daycare on 18 acres in Douglasville, GA. $${prices.daycareDay} per day or ${prices.daycarePackDays} days for $${prices.daycarePack}, with supervised play in two large fenced fields. By appointment, 7:30am to 7:30pm.`;
@@ -150,6 +150,7 @@ export default function DaycarePage() {
             All dogs must meet our health and temperament requirements and be comfortable taking
             part in group play. New dogs are evaluated before they join the group.
           </p>
+          <p className="font-bold text-aqua">{site.aggressionPolicy}</p>
           <p>Drop-offs and pickups must be scheduled in advance.</p>
         </Split>
       </Section>

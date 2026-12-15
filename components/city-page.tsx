@@ -173,6 +173,7 @@ export function CityPage({ slug }: { slug: string }) {
             </p>
             <ul className="mt-8 space-y-4 text-[1.05rem]">
               {[
+                site.aggressionPolicy,
                 "New dogs are evaluated before joining group play.",
                 "Updated vaccine records are required.",
                 `Drop-off and pickup are at the retreat, ${city.minutes} from ${city.startPoint}.`,
