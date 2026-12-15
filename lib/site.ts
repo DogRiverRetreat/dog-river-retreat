@@ -6,11 +6,17 @@
  * the owner still needs to answer.
  */
 
+/** Breeds the owner does not accept, as listed by the owner (December 2026). */
+export const restrictedBreeds =
+  "pit bull types (including American Pit Bull Terriers and American Staffordshire Terriers), Rottweilers, German Shepherds, Doberman Pinschers, Cane Corsos, Chow Chows, Akitas, Alaskan Malamutes and Perro de Presa Canarios";
+
+const aggressionPolicy = `We do not accept aggressive dogs or restricted breeds: ${restrictedBreeds}.`;
+
 export const site = {
   name: "Dog River Retreat",
   legalName: "Dog River Retreat, LLC",
   /** Owner's policy, shown on the booking, boarding and daycare pages. */
-  aggressionPolicy: "We do not accept aggressive dogs or aggressive breeds.",
+  aggressionPolicy,
   /** The live domain. Canonical URLs point here so the preview never competes with it. */
   url: "https://dogriverretreat.com",
   tagline: "We let dogs be dogs.",
@@ -139,7 +145,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Is my dog a good fit?",
-    a: "The retreat is built for friendly, well-socialized dogs who enjoy playing in a group. Dogs spend their days outdoors with compatible companions, so dogs that are not comfortable around other dogs are not a fit. We do not accept aggressive dogs or aggressive breeds.",
+    a: `The retreat is built for friendly, well-socialized dogs who enjoy playing in a group. Dogs spend their days outdoors with compatible companions, so dogs that are not comfortable around other dogs are not a fit. ${aggressionPolicy}`,
   },
   {
     q: "Can you pick my dog up in Atlanta?",
